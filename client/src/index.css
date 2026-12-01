@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+  }
+  body {
+    @apply font-sans text-ink;
+    background-color: #151217;
+    background-image:
+      radial-gradient(900px 520px at 88% -8%, rgba(180, 138, 171, 0.18), transparent 60%),
+      radial-gradient(760px 560px at -5% 105%, rgba(125, 92, 145, 0.16), transparent 60%),
+      radial-gradient(600px 400px at 50% 40%, rgba(214, 180, 207, 0.04), transparent 70%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline-color: #d6b4cf;
+  }
+  ::selection {
+    background: rgba(180, 138, 171, 0.45);
+  }
+  option {
+    background-color: #211b23;
+    color: #f5eff5;
+  }
+  /* Slim, low-contrast scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(210, 180, 205, 0.25) transparent;
+  }
+}
+
+@layer components {
+  /* Dark glass card with a soft mauve ambient glow in the top-right corner */
+  .surface {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(180, 138, 171, 0.12), transparent 55%),
+      rgba(16, 15, 18, 0.88);
+    border: 1px solid rgba(210, 180, 205, 0.15);
+    @apply shadow-card backdrop-blur-xl;
+  }
+  .surface-interactive {
+    @apply transition duration-200;
+  }
+  .surface-interactive:hover {
+    border-color: rgba(214, 180, 207, 0.32);
+  }
+}
+
+/* Toast notifications (sonner) */
+[data-sonner-toaster] [data-sonner-toast] {
+  background: #252027;
+  color: #f5eff5;
+  border: 1px solid rgba(210, 180, 205, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='success'] [data-icon] {
+  color: #b9e0c8;
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='error'] {
+  border-color: rgba(240, 150, 170, 0.4);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type='error'] [data-icon] {
+  color: #f5a3b5;
+}
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  background: #211b23;
+  color: #b7aab7;
+  border-color: rgba(210, 180, 205, 0.22);
+}
