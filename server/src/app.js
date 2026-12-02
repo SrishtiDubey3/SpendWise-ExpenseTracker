@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES } from './categories.js';
 import expensesRouter from './routes/expenses.js';
+import budgetsRouter from './routes/budgets.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.join(here, '..', '..', 'client', 'dist');
@@ -17,6 +18,7 @@ app.get('/api/health', (_req, res) => {
 });
 app.get('/api/categories', (_req, res) => res.json(CATEGORIES));
 app.use('/api/expenses', expensesRouter);
+app.use('/api/budgets', budgetsRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
 

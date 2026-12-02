@@ -22,3 +22,10 @@ export interface Category {
   color: string;
   icon: string;
 }
+
+export interface Budget {
+  monthKey: string; // YYYY-MM
+  amount: number; // rupees
+  createdAt: string;
+  updatedAt: string;
+}

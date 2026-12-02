@@ -65,3 +65,28 @@ export function validateExpense(body) {
 export function parseId(raw) {
   return /^[1-9]\d{0,14}$/.test(raw) ? Number(raw) : null;
 }
+
+const MONTH_KEY_RE = /^(\d{4})-(\d{2})$/;
+
+// Returns the "YYYY-MM" key unchanged when valid, or null when the month is malformed.
+export function validateMonthKey(raw) {
+  const m = MONTH_KEY_RE.exec(raw ?? '');
+  if (!m) return null;
+  const month = Number(m[2]);
+  return month >= 1 && month <= 12 ? raw : null;
+}
+
+/**
+ * Validates a monthly budget payload ({ amount }).
+ * @returns {{ errors: Record<string,string>, value?: { amountPaise: number } }}
+ */
+export function validateBudget(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { errors: { body: 'Request body must be a JSON object.' } };
+  }
+  const amountPaise = toPaise(body.amount);
+  if (amountPaise === null) {
+    return { errors: { amount: 'Budget must be a positive number with at most two decimal places.' } };
+  }
+  return { errors: {}, value: { amountPaise } };
+}

@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer,
 import { ArrowRight, CalendarDays, Crown, Hash, IndianRupee, TrendingUp, type LucideIcon } from 'lucide-react';
 import ExpenseTable, { EmptyState, TableSkeleton } from '@/components/ExpenseTable';
 import ErrorState from '@/components/ErrorState';
+import BudgetCard from '@/components/BudgetCard';
 import { Card, CardHeader } from '@/components/Card';
 import { useExpenses } from '@/context/ExpensesContext';
 import { formatCompactCurrency, formatCurrency, monthKey } from '@/lib/format';
@@ -141,6 +142,8 @@ export default function Overview() {
           loading={loading}
         />
       </section>
+
+      <BudgetCard />
 
       <section className="grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3">
