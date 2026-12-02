@@ -1,4 +1,4 @@
-import type { Category, Expense, ExpenseInput } from '@/types';
+import type { Budget, Category, Expense, ExpenseInput } from '@/types';
 
 export class ApiError extends Error {
   status: number;
@@ -37,4 +37,15 @@ export const api = {
   updateExpense: (id: number, input: ExpenseInput) =>
     request<Expense>(`/api/expenses/${id}`, { method: 'PUT', body: JSON.stringify(input) }),
   deleteExpense: (id: number) => request<void>(`/api/expenses/${id}`, { method: 'DELETE' }),
+  // 404 means "no budget configured for this month" and is returned as null, not an error.
+  getBudget: async (monthKey: string): Promise<Budget | null> => {
+    try {
+      return await request<Budget>(`/api/budgets/${monthKey}`);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) return null;
+      throw err;
+    }
+  },
+  upsertBudget: (monthKey: string, amount: string | number) =>
+    request<Budget>(`/api/budgets/${monthKey}`, { method: 'PUT', body: JSON.stringify({ amount }) }),
 };

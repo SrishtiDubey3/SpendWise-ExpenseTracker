@@ -24,6 +24,13 @@ db.exec(`
     updated_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
   );
   CREATE INDEX IF NOT EXISTS idx_expenses_date ON expenses (expense_date);
+
+  CREATE TABLE IF NOT EXISTS budgets (
+    month_key    TEXT    PRIMARY KEY,
+    amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
+    created_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    updated_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+  );
 `);
 
 export function toApi(row) {
@@ -34,6 +41,15 @@ export function toApi(row) {
     category: row.category,
     expenseDate: row.expense_date,
     notes: row.notes ?? '',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export function toBudgetApi(row) {
+  return {
+    monthKey: row.month_key,
+    amount: row.amount_paise / 100,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
