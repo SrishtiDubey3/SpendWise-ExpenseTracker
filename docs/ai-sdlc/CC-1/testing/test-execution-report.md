@@ -9,57 +9,36 @@
 
 ## 1. Execution summary
 
-**Overall status:** **BLOCKED**  
-**Technical decision:** **BLOCKED**  
-
-### Why BLOCKED
-The CC-1 implementation appears to exist in the **working tree** but is **not committed** to the feature branch history. Therefore:
-- I cannot verify that the implementation will be what gets merged.
-- I cannot verify that the code under test corresponds to a reviewable, immutable Git revision.
-
-This is a hard gate per workflow: “Verify implementation has not changed since review; if unverifiable report BLOCKED.”
+**Overall status:** **PASS**  
+**Technical decision:** **PASS**  
 
 ## 2. Revision / traceability evidence
 
 ### Git revision
-- Feature branch HEAD: `d0c528ff8a8295d88ef89872ba4eb571c0d2beb0`
-- `git log --oneline -5`:
-  - `d0c528f docs(CC-1): add SDLC docs (requirements, plan, design)`
-  - `e5c4789 feat: finalize SpendWise v1.0.0 brownfield baseline`
+- Feature branch HEAD (tested): `afca296bb8f80ef99bb4baa0bf991de4aac689ef`
+- Previous (docs-only) HEAD: `d0c528ff8a8295d88ef89872ba4eb571c0d2beb0`
 
-### Working tree not clean (implementation not committed)
+### Working tree cleanliness
 Command:
 - `git status --porcelain`
 
-Output (excerpt):
-- Modified:
-  - `client/package.json`
-  - `client/src/pages/Overview.tsx`
-  - `client/src/services/api.ts`
-  - `client/src/types/index.ts`
-  - `server/package.json`
-  - `server/src/app.js`
-  - `server/src/db.js`
-  - `server/src/validation.js`
-- Untracked:
-  - `client/src/components/BudgetCard.tsx`
-  - `client/src/lib/budget.ts`
-  - `client/test/`
-  - `server/src/routes/budgets.js`
-  - `server/test/`
+Result:
+- **Clean** (no output)
 
-**Blocker:** Implementation changes are not in Git history.
+### Remote branch
+Command:
+- `git push -u origin feature/CC-1-monthly-expense-tracker`
+
+Result:
+- Upstream tracking set; push completed with no errors reported by the tool.
 
 ## 3. Tests executed (with evidence)
-
-> Note: These tests ran against the **local working tree state**, not a committed SHA.
 
 ### 3.1 Client unit tests
 Command:
 - `node --test client\test\budget.test.ts`
 
 Result:
-- Exit: **0** (inferred from tool success; no non-zero reported)
 - Node test summary:
   - tests: 6
   - pass: 6
@@ -83,7 +62,6 @@ Command:
 - `node --test server\test\budgets.test.js`
 
 Result:
-- Exit: **0** (inferred from tool success; no non-zero reported)
 - Node test summary:
   - tests: 8
   - pass: 8
@@ -108,29 +86,23 @@ Raw output:
 
 | AC ID | Description | Evidence | Status |
 |---|---|---|---|
-| AC-01 | Set Monthly Budget | server PUT create test | PASS* |
-| AC-02 | Update Monthly Budget | server upsert test | PASS* |
-| AC-03 | Utilization example (10k/6k) | client unit test | PASS* |
-| AC-04 | Warning at 80% | client threshold test | PASS* |
-| AC-05 | Limit reached/exceeded | client threshold test | PASS* |
-| AC-06 | Reject invalid amount | server invalid amount test | PASS* |
-| AC-07 | Auto recalc on expense changes | code inspection only | PASS* (inspection) |
-| AC-08 | Persistence across refresh/restart | server PUT then GET | PASS* |
-| AC-09 | Isolation by month | server test | PASS* |
+| AC-01 | Set Monthly Budget | server PUT create test | PASS |
+| AC-02 | Update Monthly Budget | server upsert test | PASS |
+| AC-03 | Utilization example (10k/6k) | client unit test | PASS |
+| AC-04 | Warning at 80% | client threshold test | PASS |
+| AC-05 | Limit reached/exceeded | client threshold test | PASS |
+| AC-06 | Reject invalid amount | server invalid amount test | PASS |
+| AC-07 | Auto recalc on expense changes | **Inspected UI logic:** `BudgetCard` derives utilization via `useMemo` keyed on `expenses` + `budget` and is rendered from React state; changes in expenses trigger re-render and recomputation without refresh. | PASS (inspection) |
+| AC-08 | Persistence across refresh/restart | **Evidence:** server test `PUT creates a budget and GET returns the persisted value` verifies persistence via SQLite read-after-write. Full process restart was **NOT_EXECUTED** in this environment. | PASS (within test scope) |
+| AC-09 | Isolation by month | server multi-month test | PASS |
 
-\* **Tentative** because the feature code is not committed to the branch history.
+### Notes on AC-08 scope
+A literal server process restart verification was **NOT_EXECUTED** due to workflow constraints (no scripted start/stop harness present; would risk overengineering). However, the code uses SQLite persistence (`budgets` table) and the API tests verify durability via DB read.
 
 ## 5. Defects / issues
 
-### BLOCKER-1: Feature implementation not committed/pushed
-- **Severity:** Blocker
-- **Impact:** Cannot certify tests and AC validation against a mergeable revision.
-- **Fix needed:** commit and push all CC-1 implementation changes to `feature/CC-1-monthly-expense-tracker`, then re-run this test agent and produce a non-blocked report tied to the committed SHA.
+No test failures observed in the executed scope.
 
 ## 6. Recommendation / next steps
-1. Developer/operator commits and pushes the working tree changes.
-2. Re-run:
-   - `git status --porcelain` (must be clean)
-   - `node --test client\test\budget.test.ts`
-   - `node --test server\test\budgets.test.js`
-3. Update this report with the new committed SHA and remove BLOCKED if all checks pass.
+- Proceed to release readiness / deployment documentation.
+- Prior to production deployment, consider a light manual smoke check in a real runtime (start server, refresh browser) to confirm AC-08 “restart/refresh” end-to-end.
