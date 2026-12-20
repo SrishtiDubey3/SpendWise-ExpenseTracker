@@ -20,6 +20,10 @@ SpendWise is a personal expense tracker with a polished financial dashboard. Thi
 | Frontend | React 18, Vite, TypeScript, Tailwind CSS, shadcn/ui-style components (Radix), Lucide icons, Recharts |
 | Backend  | Node.js, Express, built-in `node:sqlite`, REST API                    |
 
+## Agentic development
+
+This project is developed using the Codemie CLI. The agentic SDLC workflow is reusable and dynamic: it derives the work from the current requirements and repository context rather than relying on assumptions or steps hard-coded for one specific user story. The depth of planning, design, testing, and release evidence is adapted to the change's scope and risk. See the [AI-SDLC guide](docs/ai-sdlc/README.md) for the end-to-end flow.
+
 ## Prerequisites
 
 - Node.js **22.13+** (developed on v26; uses the built-in `node:sqlite` module, so no native compilation is needed)
@@ -110,6 +114,8 @@ SpendWise-ExpenseTracker/
 │       ├── index.js        # Server entry point
 │       ├── seed.js         # Optional sample data
 │       └── validation.js   # Request validation
+├── docs/
+│   └── ai-sdlc/            # Reusable agentic SDLC guide and work-item evidence
 ├── .gitignore
 ├── package.json            # Root scripts (npm workspaces)
 └── README.md
