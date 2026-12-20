@@ -20,6 +20,10 @@ SpendWise is a personal expense tracker with a polished financial dashboard. Thi
 | Frontend | React 18, Vite, TypeScript, Tailwind CSS, shadcn/ui-style components (Radix), Lucide icons, Recharts |
 | Backend  | Node.js, Express, built-in `node:sqlite`, REST API                    |
 
+## Agentic development
+
+This project is developed using the Codemie CLI. Its agentic workflow is dynamic and reusable across user stories, adapting to each story's requirements instead of being tied to one specific story.
+
 ## Prerequisites
 
 - Node.js **22.13+** (developed on v26; uses the built-in `node:sqlite` module, so no native compilation is needed)
