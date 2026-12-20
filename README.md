@@ -22,7 +22,7 @@ SpendWise is a personal expense tracker with a polished financial dashboard. Thi
 
 ## Agentic development
 
-This project is developed using the Codemie CLI. Its agentic workflow is dynamic and reusable across user stories, adapting to each story's requirements instead of being tied to one specific story.
+This project is developed using the Codemie CLI. The agentic SDLC workflow is reusable and dynamic: it derives the work from the current requirements and repository context rather than relying on assumptions or steps hard-coded for one specific user story. The depth of planning, design, testing, and release evidence is adapted to the change's scope and risk. See the [AI-SDLC guide](docs/ai-sdlc/README.md) for the end-to-end flow.
 
 ## Prerequisites
 
@@ -114,6 +114,8 @@ SpendWise-ExpenseTracker/
 │       ├── index.js        # Server entry point
 │       ├── seed.js         # Optional sample data
 │       └── validation.js   # Request validation
+├── docs/
+│   └── ai-sdlc/            # Reusable agentic SDLC guide and work-item evidence
 ├── .gitignore
 ├── package.json            # Root scripts (npm workspaces)
 └── README.md
